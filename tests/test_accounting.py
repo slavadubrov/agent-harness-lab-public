@@ -1,8 +1,24 @@
 """Usage accounting: failed calls and error text. No network."""
 
+from io import BytesIO
 from uuid import uuid4
 
-from harness.accounting import UsageRecorder, error_text
+import pytest
+
+from harness.accounting import UsageRecorder, error_text, fetch_price
+
+
+def test_endpoint_requires_explicit_finite_prices(monkeypatch):
+    def price(pricing):
+        payload = b'{"data":{"endpoints":[{"tag":"test","pricing":' + pricing + b"}]}}"
+        monkeypatch.setattr("urllib.request.urlopen", lambda *a, **kw: BytesIO(payload))
+        return fetch_price("model", "test")
+
+    free = price(b'{"prompt":0,"completion":"0"}')
+    assert free.prompt == free.completion == 0
+    for invalid in [b'{"prompt":0}', b'{"completion":0}', b'{"prompt":"NaN","completion":0}']:
+        with pytest.raises(ValueError):
+            price(invalid)
 
 
 class HTTPError(Exception):

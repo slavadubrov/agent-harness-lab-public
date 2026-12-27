@@ -15,12 +15,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(ROOT / "scripts"))
-
-from report_a1 import fmt_usd, md_escape, summarize  # noqa: E402
 
 from envs.custom.tasks import TASKS  # noqa: E402
 from harness.runinfo import now  # noqa: E402
+from scripts.report_a1 import fmt_usd, md_escape, summarize  # noqa: E402
 
 REPORT = ROOT / "reports" / "article-a2"
 PART1 = {t.id for t in TASKS}
