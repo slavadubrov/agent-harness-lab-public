@@ -1,5 +1,18 @@
 # agent-harness-lab
 
+![Compare six ways to handle support requests. Support tasks, six designs, evaluation.](docs/workflow.svg)
+
+With [uv](https://docs.astral.sh/uv/) and Make, run these commands from the repository root. Python 3.14 is the default.
+
+```sh
+make setup
+make show DESIGN=5 TASK=refund-full-damaged
+```
+
+The pinned tau2 commit requires LiteLLM below 1.82.7. The uv override uses
+LiteLLM 1.114.2 to address dependency advisories. The offline tests exercise
+the tau2 adapter. Live simulations need separate verification.
+
 Six designs of one customer-support assistant, from a plain agent to a workflow with no
 agent, and an evaluator that scores any design on success, cost and latency with the model
 held fixed. It is the lab of the series **Recursive Harness Engineering**; Part 4,

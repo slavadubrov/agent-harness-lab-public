@@ -23,6 +23,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 import json
+import logging
 import shutil
 import time
 from dataclasses import asdict
@@ -75,7 +76,10 @@ class Target:
             try:
                 state = await self.graph.aget_state({"configurable": {"thread_id": thread_id}})
                 return state.values.get("messages", [])
-            except Exception:
+            except Exception as exc:
+                logging.getLogger(__name__).warning(
+                    "Could not read agent checkpoint (%s)", type(exc).__name__
+                )
                 return []
         msgs: list = []
         for name, agent in self.agents.items():

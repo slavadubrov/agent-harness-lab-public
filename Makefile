@@ -25,7 +25,7 @@ help:
 	@echo "offline, no key:"
 	@echo "make part4-regrade      grade the saved Part 4 runs, write reports/part-4/RESULTS.md and the plots"
 	@echo "make failures DESIGN=5 [SPLIT=new] [LEVEL=judge]     which checks a design fails, task by task"
-	@echo "make show DESIGN=5 TASK=policy-refund-window [RUN=1] [SPLIT=new] [LEVEL=judge]   one saved run"
+	@echo "make show DESIGN=5 TASK=refund-full-damaged [RUN=1] [SPLIT=new] [LEVEL=judge]   one saved run"
 	@echo "make part4-compare      BASE=3 CANDIDATE=5 (design numbers) [SPLIT=dev|new] [LEVEL=state|obligations|judge]"
 	@echo "make part4-agreement    the judge and the held-reply check against labels"
 	@echo "make mine               score the function in examples/your_harness.py on the 16 known tasks"
@@ -161,7 +161,7 @@ LOOP_TRIALS ?= dev=2,val=3,test=3
 MAX_USD ?= 10
 
 # The episode regrade uses the same evaluator as the full project and installs no runner.
-REPLAY_EVALS ?= git+https://github.com/slavadubrov/harness-evals@df614932c37795cf7795bd58f374e858610e10cd
+REPLAY_EVALS ?= git+https://github.com/slavadubrov/harness-evals@9fa22b61bcff489b1538f49128b785131ea662d9
 # Names that do not depend on an article number.
 loop-regrade: part5-regrade
 loop-report: part5-report
@@ -184,3 +184,20 @@ part5-campaign:
 part5-loop: sync
 	$(UV) run --group loop harness-loop run loop.target:TARGET $(CAMPAIGN) --max-candidates $(CANDIDATES) \
 		--backend openai --max-usd $(MAX_USD) --model $(IMPROVER) --trials $(LOOP_TRIALS)
+
+.PHONY: setup format types scan check
+
+setup:
+	uv sync --locked
+
+format:
+	uv run --locked ruff check --fix .
+	uv run --locked ruff format .
+
+types:
+	uv run --locked --group loop pyrefly check
+
+scan:
+	SKYLOS_NO_TELEMETRY=1 uv run --locked skylos . -a --gate --no-upload --no-clipboard --format concise
+
+check: lint types scan test

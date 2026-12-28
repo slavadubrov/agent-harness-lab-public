@@ -1,6 +1,7 @@
 """State checks accept a known-good database and reject known-bad ones. No model calls."""
 
 import sqlite3
+from contextlib import closing
 from pathlib import Path
 
 import pytest
@@ -16,10 +17,9 @@ def start(tmp_path: Path) -> Path:
 
 def _final(start: Path, tmp_path: Path, sql: str) -> Path:
     final = fresh_copy(start, tmp_path / "final.sqlite")
-    con = sqlite3.connect(final)
-    con.executescript(sql)
-    con.commit()
-    con.close()
+    with closing(sqlite3.connect(final)) as con:
+        con.executescript(sql)
+        con.commit()
     return final
 
 

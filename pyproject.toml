@@ -5,10 +5,10 @@ description = "Companion code for the Edge of Context series on agent harnesses.
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
-requires-python = "==3.12.*"
+requires-python = ">=3.12"
 dependencies = [
     "langchain==1.4.2",
-    "langgraph==1.2.12",
+    "langgraph==1.2.14",
     "langchain-mcp-adapters==0.3.2",
     "langchain-openai==1.6.5",
     "langchain-openrouter==0.2.9",
@@ -18,20 +18,27 @@ dependencies = [
     "tau2 @ git+https://github.com/sierra-research/tau2-bench@b7ea9074c1cba482b30687fecdb5c8425fd6f619",
     "langchain-typesafe[experimental]==0.0.1a3",
     "harness-evals",
+    "audioop-lts>=0.3.1 ; python_full_version >= '3.13'",
 ]
 
 [dependency-groups]
 loop = ["harness-loop"]
-dev = [
+dev = ["pyrefly", "skylos",
     "pytest>=8.3.5",
     "ruff>=0.16.9",
 ]
 
 [tool.uv]
+# Avoid the affected orjson serializer in GHSA-gxwc-9pfr-x84p.
+constraint-dependencies = ["orjson>=3.11.6,<3.12"]
+# The pinned loop names the same source tree before the history correction.
+# tau2 pins a vulnerable LiteLLM. Test its offline adapter against the patched 1.x API.
+override-dependencies = ["litellm>=1.114,<2", "harness-evals @ git+https://github.com/slavadubrov/harness-evals@9fa22b61bcff489b1538f49128b785131ea662d9"]
+exclude-newer = "7 days"
 package = false
 
 [tool.uv.sources]
-harness-evals = { git = "https://github.com/slavadubrov/harness-evals", rev = "df614932c37795cf7795bd58f374e858610e10cd" }
+harness-evals = { git = "https://github.com/slavadubrov/harness-evals", rev = "9fa22b61bcff489b1538f49128b785131ea662d9" }
 harness-loop = { git = "https://github.com/slavadubrov/harness-loop-public", rev = "b02a212d29f01f053ec00a716f8985c8a343b45b" }
 
 [tool.pytest.ini_options]

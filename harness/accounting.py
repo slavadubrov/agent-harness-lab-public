@@ -14,6 +14,7 @@ out of the harness process.
 from __future__ import annotations
 
 import json
+import math
 import threading
 import time
 import urllib.request
@@ -46,12 +47,16 @@ def fetch_price(model_id: str, provider_tag: str) -> Price:
         data = json.load(resp)["data"]
     for ep in data["endpoints"]:
         if ep.get("tag") == provider_tag:
-            p = ep["pricing"]
+            p = ep.get("pricing") or {}
+            for key in ("prompt", "completion"):
+                value = p.get(key)
+                if isinstance(value, bool) or value is None or not 0 <= float(value) < math.inf:
+                    raise ValueError(f"Missing or invalid {key} price for {provider_tag}")
             return Price(
                 model_id=model_id,
                 provider_tag=provider_tag,
-                prompt=float(p.get("prompt", 0) or 0),
-                completion=float(p.get("completion", 0) or 0),
+                prompt=float(p["prompt"]),
+                completion=float(p["completion"]),
                 input_cache_read=float(p.get("input_cache_read", 0) or 0),
                 input_cache_write=float(p.get("input_cache_write", 0) or 0),
                 fetched_at=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
