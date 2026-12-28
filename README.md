@@ -9,6 +9,10 @@ make setup
 make show DESIGN=5 TASK=refund-full-damaged
 ```
 
+The pinned tau2 commit requires LiteLLM below 1.82.7. The uv override uses
+LiteLLM 1.114.2 to address dependency advisories. The offline tests exercise
+the tau2 adapter. Live simulations need separate verification.
+
 Six designs of one customer-support assistant, from a plain agent to a workflow with no
 agent, and an evaluator that scores any design on success, cost and latency with the model
 held fixed. It is the lab of the series **Recursive Harness Engineering**; Part 4,

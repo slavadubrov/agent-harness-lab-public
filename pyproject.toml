@@ -30,7 +30,8 @@ dev = ["pyrefly", "skylos",
 
 [tool.uv]
 # The pinned loop names the same source tree before the history correction.
-override-dependencies = ["harness-evals @ git+https://github.com/slavadubrov/harness-evals@9fa22b61bcff489b1538f49128b785131ea662d9"]
+# tau2 pins a vulnerable LiteLLM. Test its offline adapter against the patched 1.x API.
+override-dependencies = ["litellm>=1.114,<2", "harness-evals @ git+https://github.com/slavadubrov/harness-evals@9fa22b61bcff489b1538f49128b785131ea662d9"]
 exclude-newer = "7 days"
 package = false
 

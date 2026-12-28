@@ -4,6 +4,7 @@ solvable under the policy. No model calls."""
 import re
 import sqlite3
 from collections import Counter
+from contextlib import closing
 from datetime import date
 from pathlib import Path
 
@@ -44,11 +45,10 @@ def _start(seed: Path, tmp_path: Path, task: Task) -> Path:
 
 def _final(start: Path, path: Path, statements: list[tuple[str, tuple]]) -> Path:
     final = fresh_copy(start, path)
-    con = sqlite3.connect(final)
-    for sql, args in statements:
-        con.execute(sql, args)
-    con.commit()
-    con.close()
+    with closing(sqlite3.connect(final)) as con:
+        for sql, args in statements:
+            con.execute(sql, args)
+        con.commit()
     return final
 
 
