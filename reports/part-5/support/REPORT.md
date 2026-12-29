@@ -20,11 +20,11 @@ Development screens and validation decisions are recomputed from saved runs. A d
 |---|---|---|---|---|---|---|
 | 000 |  | 0.54 | 0.47 (0.31–0.66) |  | start | the starting harness |
 | 001 | 000 | 0.71 | 0.66 (0.50–0.81) | +0.19 (+0.06 to +0.31) | adopted | success is higher by +0.188 (interval +0.062 to +0.312): 6 tasks better, 0 worse, p < 0.001; still below the bar: pass^k = 0.6562, needs >= 0.9 |
-| 002 | 001 | 0.81 | 0.74 (0.59–0.88) | +0.08 (-0.01 to +0.20) | adopted | success is higher by +0.083 (interval -0.010 to +0.198): 3 tasks better, 1 worse, p = 0.004; still below the bar: pass^k = 0.7188, needs >= 0.9 |
+| 002 | 001 | 0.81 | 0.74 (0.59–0.88) | +0.08 (-0.01 to +0.20) | adopted | success is higher by +0.083 (interval -0.010 to +0.198): 3 tasks better, 1 worse, p = 0.002; still below the bar: pass^k = 0.7188, needs >= 0.9 |
 | 003 | 002 | 0.92 | 0.92 (0.82–0.99) | +0.18 (+0.06 to +0.31) | adopted | success is higher by +0.177 (interval +0.062 to +0.312): 6 tasks better, 0 worse, p < 0.001; still below the bar: pass^k = 0.875, needs >= 0.9 |
-| 004 | 003 | 0.98 | 0.94 (0.84–1.00) | +0.02 (-0.05 to +0.10) | inconclusive | success is higher by +0.021 (interval -0.052 to +0.104), but the difference between runs does not support the gain: 2 tasks better, 1 worse, p = 0.630; keep the base |
+| 004 | 003 | 0.98 | 0.94 (0.84–1.00) | +0.02 (-0.05 to +0.10) | inconclusive | success is higher by +0.021 (interval -0.052 to +0.104), but the difference between runs does not support the gain: 2 tasks better, 1 worse, p = 0.315; keep the base |
 | 005 | 003 | 0.93 | 0.82 (0.69–0.94) | -0.09 (-0.20 to -0.01) | rejected | 1 task fails runs it passed with the base, by more than run noise explains; keep the base |
-| 006 | 003 | 0.97 | 0.94 (0.84–1.00) | +0.02 (-0.05 to +0.10) | inconclusive | success is higher by +0.021 (interval -0.052 to +0.104), but the difference between runs does not support the gain: 2 tasks better, 1 worse, p = 0.630; keep the base |
+| 006 | 003 | 0.97 | 0.94 (0.84–1.00) | +0.02 (-0.05 to +0.10) | inconclusive | success is higher by +0.021 (interval -0.052 to +0.104), but the difference between runs does not support the gain: 2 tasks better, 1 worse, p = 0.315; keep the base |
 
 ## What each candidate changed
 
