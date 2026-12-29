@@ -26,8 +26,8 @@ HANDOFF = (
 
 
 def _checks(task: SupportTask) -> tuple[Check, ...]:
-    """The obligations of Part 4: the final database, the refunds the refund service
-    recorded, and the facts the reply must state."""
+    """The level ``obligations`` of ``evaluator/support.py``: the final database, the refunds
+    the refund service recorded, and the facts the reply must state."""
     task_id = task.id
     checks = [state()]
     if task_id in ALL_REFUNDS:

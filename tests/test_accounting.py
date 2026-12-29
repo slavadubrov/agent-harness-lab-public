@@ -5,20 +5,37 @@ from uuid import uuid4
 
 import pytest
 
-from harness.accounting import UsageRecorder, error_text, fetch_price
+from harness.accounting import UsageRecorder, dollars, error_text, fetch_price
 
 
-def test_endpoint_requires_explicit_finite_prices(monkeypatch):
-    def price(pricing):
+@pytest.fixture
+def price(monkeypatch):
+    """``fetch_price`` for an endpoint with the given pricing."""
+
+    def fetch(pricing: bytes):
         payload = b'{"data":{"endpoints":[{"tag":"test","pricing":' + pricing + b"}]}}"
         monkeypatch.setattr("urllib.request.urlopen", lambda *a, **kw: BytesIO(payload))
         return fetch_price("model", "test")
 
+    return fetch
+
+
+def test_endpoint_requires_explicit_finite_prices(price):
     free = price(b'{"prompt":0,"completion":"0"}')
     assert free.prompt == free.completion == 0
     for invalid in [b'{"prompt":0}', b'{"completion":0}', b'{"prompt":"NaN","completion":0}']:
         with pytest.raises(ValueError):
             price(invalid)
+
+
+def test_an_endpoint_without_a_cache_price_charges_the_prompt_price(price):
+    missing = price(b'{"prompt":"0.000001","completion":"0.000004"}')
+    assert missing.input_cache_read == missing.input_cache_write == 1e-6
+    usage = {"input_tokens": 1000, "output_tokens": 0, "input_token_details": {"cache_read": 400}}
+    assert dollars(usage, missing) == pytest.approx(0.001)
+    # A price of zero is a price: this endpoint does not charge for cached tokens.
+    free = price(b'{"prompt":"0.000001","completion":"0.000004","input_cache_read":"0"}')
+    assert free.input_cache_read == 0
 
 
 class HTTPError(Exception):
@@ -44,7 +61,6 @@ def test_failed_call_is_not_a_model_call_or_unpriced():
 
 
 def test_openai_model_pricing_and_unknown_model():
-    from harness.accounting import dollars
     from harness.openai_model import PRICES
 
     price = PRICES["gpt-6.2-sol"]

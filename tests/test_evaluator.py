@@ -1,4 +1,4 @@
-"""The Part 4 evaluator: its boundary, its grading of the saved runs and its live adapter."""
+"""The evaluator: its boundary, its grading of the saved runs and its live adapter."""
 
 import ast
 import copy

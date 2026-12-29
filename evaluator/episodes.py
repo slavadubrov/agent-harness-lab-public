@@ -38,13 +38,13 @@ INFRA = re.compile(
 )
 
 
-def _jsonl(path: Path) -> Iterator[dict[str, Any]]:
+def read_jsonl(path: Path) -> Iterator[dict[str, Any]]:
     if path.exists():
         with open(path) as f:
             yield from (json.loads(line) for line in f if line.strip())
 
 
-def _refunds(ops: list[dict[str, Any]]) -> list[Action]:
+def refund_actions(ops: list[dict[str, Any]]) -> list[Action]:
     """The refund service's record: an issued operation is a refund, a held one is not."""
     out = []
     for op in ops:
@@ -56,7 +56,7 @@ def _refunds(ops: list[dict[str, Any]]) -> list[Action]:
     return out
 
 
-def _episode(row: dict[str, Any], **kw: Any) -> Episode:
+def to_episode(row: dict[str, Any], **kw: Any) -> Episode:
     error = row["error"]
     return Episode(
         task_id=row["task_id"],
@@ -78,21 +78,21 @@ def saved(batch: str, spec: str) -> list[Episode]:
     episodes = []
     for run in sorted((SAVED / batch / spec).glob("r*")):
         trial = int(run.name[1:]) - 1
-        verdicts = {v["task_id"]: v for v in _jsonl(run / "judge.jsonl")}
+        verdicts = {v["task_id"]: v for v in read_jsonl(run / "judge.jsonl")}
         models = {
             c["model"]
-            for t in _jsonl(run / "traces.jsonl")
+            for t in read_jsonl(run / "traces.jsonl")
             for c in t.get("model_calls", [])
             if c.get("model")
         }
-        for row in _jsonl(run / "results.jsonl"):
+        for row in read_jsonl(run / "results.jsonl"):
             v = verdicts.get(row["task_id"])
             episodes.append(
-                _episode(
+                to_episode(
                     row,
                     harness=spec,
                     trial=trial,
-                    actions=_refunds(row["refund_operations"]),
+                    actions=refund_actions(row["refund_operations"]),
                     state_ok=row["passed"],
                     models=sorted(models),
                     judgements={"outcome": v["outcome"] == OUTCOME[row["task_id"]] if v else None},
@@ -122,7 +122,7 @@ def observe(start: Path, final: Path, task_id: str) -> tuple[bool, list[Action]]
         ).fetchall()
     finally:
         con.close()
-    return passed, actions + _refunds([dict(o) for o in ops])
+    return passed, actions + refund_actions([dict(o) for o in ops])
 
 
 def adapter(spec: str, root: Path, env: dict[str, str] | None = None):
@@ -139,10 +139,10 @@ def adapter(spec: str, root: Path, env: dict[str, str] | None = None):
             cmd += ["--tasks", ",".join(ids), "--out", str(out / "report")]
             cmd += ["--workdir", str(out / "db"), "--concurrency", "4"]
             subprocess.run(cmd, cwd=REPO, env={**os.environ, **(env or {})}, check=True)
-            for row in _jsonl(out / "report" / "results.jsonl"):
+            for row in read_jsonl(out / "report" / "results.jsonl"):
                 db = out / "db" / row["task_id"]
                 passed, actions = observe(db / "start.sqlite", db / "final.sqlite", row["task_id"])
-                episodes.append(_episode(row, state_ok=passed, actions=actions))
+                episodes.append(to_episode(row, state_ok=passed, actions=actions))
         return episodes
 
     return run_tasks

@@ -6,9 +6,9 @@ never from an estimate. Dollars are tokens x the per-token price of the pinned
 OpenRouter endpoint. OpenRouter's own billed cost per chat call
 (``response_metadata["cost"]``) is recorded next to it as a cross-check.
 
-This recorder is a LangChain callback, so it runs inside the harness process. The Part 4
-evaluator (evaluator/) still reads tokens and cost from it; only the database checks moved
-out of the harness process.
+This recorder is a LangChain callback, so it runs inside the harness process. The
+evaluator (evaluator/) reads tokens and cost from its record. In live runs it checks the
+databases itself, in its own process.
 """
 
 from __future__ import annotations
@@ -40,6 +40,12 @@ class Price:
     source: str = ""
 
 
+def _cache_price(pricing: dict[str, Any], key: str) -> float:
+    """An endpoint without a cache price charges cached tokens like other input tokens."""
+    value = pricing.get(key)
+    return float(pricing["prompt"] if value is None else value)
+
+
 def fetch_price(model_id: str, provider_tag: str) -> Price:
     """Read the current price of one OpenRouter endpoint from the public API."""
     url = f"https://openrouter.ai/api/v1/models/{model_id}/endpoints"
@@ -57,8 +63,8 @@ def fetch_price(model_id: str, provider_tag: str) -> Price:
                 provider_tag=provider_tag,
                 prompt=float(p["prompt"]),
                 completion=float(p["completion"]),
-                input_cache_read=float(p.get("input_cache_read", 0) or 0),
-                input_cache_write=float(p.get("input_cache_write", 0) or 0),
+                input_cache_read=_cache_price(p, "input_cache_read"),
+                input_cache_write=_cache_price(p, "input_cache_write"),
                 fetched_at=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
                 source=url,
             )

@@ -1,4 +1,4 @@
-"""The three Part 2 designs end to end, offline: plain agent, agent with an approval pause,
+"""Three designs end to end, offline: plain agent, agent with an approval pause,
 and the approval workflow. The model is a script (tests/fakes.py:NativeScriptModel); the
 tools, refund service, middleware, workflow builder and runner are the real code.
 """
