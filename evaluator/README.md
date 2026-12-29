@@ -1,7 +1,8 @@
 # evaluator/
 
 The support assistant's evaluation, built on
-[harness-evals](https://github.com/slavadubrov/harness-evals). It grades every design,
+[harness-evals](https://github.com/slavadubrov/harness-evals), which is now called
+[heldfixed](https://github.com/slavadubrov/heldfixed). It grades every design,
 agent or workflow, the same way: the model stays `openai/gpt-6-luna` on OpenRouter's
 OpenAI endpoint, and only the harness changes.
 
@@ -11,18 +12,36 @@ definitions in `envs/custom/tasks.py` and the databases each run leaves behind.
 
 ## Commands
 
+These commands read the saved runs. They need no key and install only harness-evals. Name a design by
+its number or by its spec name.
+
 ```bash
-make part4-regrade      # offline: grade the saved runs; write RESULTS.md, frontier plots and failure maps
-make part4-agreement    # offline: the judge and the held-reply check against labels
-make part4-compare BASE=1 CANDIDATE=5 SPLIT=new LEVEL=judge   # designs by number, or by spec name
+make part4-regrade      # grade the saved runs; write RESULTS.md, the frontier plots and the failure maps
+make part4-agreement    # the judge and the held-reply check against labels
+make part4-compare BASE=1 CANDIDATE=5 SPLIT=new LEVEL=judge   # should one design replace another?
 make failures DESIGN=5 SPLIT=new LEVEL=judge                  # which checks a design fails, task by task
 make show DESIGN=5 TASK=address-suspended-account LEVEL=judge # one saved run, check by check
-make part4-live TRIALS=5 PART4_SPECS="harness/spec/plain.yaml harness/spec/workflows/support-code.yaml"
 ```
 
-`part4-live` makes paid model calls (about $0.0003 per task and run at 2026-10-05
-prices). It runs the 16 known tasks unless `SPLIT=new`. With
-`PART4_SPECS=harness/spec/workflows/do-nothing.yaml` it makes no model call.
+To add or change a check on the reply, edit `FACTS` in `support.py` and run `make part4-regrade`.
+`git diff reports/part-4/RESULTS.md` shows what moved, and `make failures` shows the replies that fail.
+A new task has no saved runs, so it needs live runs.
+
+## Live runs
+
+Live runs call `openai/gpt-6-luna` through [OpenRouter](https://openrouter.ai). One task costs up to
+$0.0003 per run at the prices of 5 October 2026.
+
+```bash
+cp .env.example .env        # set OPENROUTER_API_KEY
+make part4-live TRIALS=5    # all five designs on the 16 known tasks, about $0.09
+make part4-live TRIALS=5 SPLIT=new PART4_SPECS="harness/spec/plain.yaml harness/spec/workflows/support-code.yaml"
+```
+
+The runs go to `reports/part-4/live/<time>/` and are graded at the level `obligations`. They do not
+call the judge: its code is not in this repository, and its saved verdicts cover the saved runs only.
+With `PART4_SPECS=harness/spec/workflows/do-nothing.yaml` the command makes no model call, so you can
+try it without a key.
 
 ## Files
 
@@ -54,7 +73,7 @@ gains. Every comparison prints the paired difference and interval of each metric
 
 | Level | A run passes when |
 | --- | --- |
-| `state` | the final database matches the expected change, as in Parts 2 and 3 |
+| `state` | the final database matches the expected change |
 | `obligations` | also: the refund service issued exactly the refunds the task requires (a wrong order, wrong amount, forbidden refund or second refund is critical; an omitted refund is an ordinary failure), the reply states the task's facts, and it does not call an issued refund held |
 | `judge` | also: a judge read the task's expected outcome (action, question, refusal, handoff or answer) in the reply |
 
