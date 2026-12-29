@@ -1,11 +1,11 @@
-"""The Part 5 target: its three splits and what makes a candidate invalid. Offline."""
+"""The loop target: its three splits and what makes a candidate invalid. Offline."""
 
 import shutil
 
 import pytest
 from harness_evals import Episode, grade
 
-from loop.target import MODEL_BLOCK, SEED, TARGET, validate
+from loop.target import MODEL_BLOCK, REPO, SEED, TARGET, validate
 
 
 @pytest.fixture
@@ -17,6 +17,21 @@ def test_the_use_case_has_three_splits_and_the_improver_reads_only_dev():
     uc = TARGET.usecase
     assert [len(uc.split(s)) for s in ("dev", "val", "test")] == [48, 32, 32]
     assert not {t.id for t in uc.split("dev")} & {t.id for t in uc.split("val") + uc.split("test")}
+
+
+def test_the_reference_for_the_improver_is_outside_the_repository():
+    folder = TARGET.reference
+    assert folder is not None and not folder.is_relative_to(REPO)
+    assert sorted(p.relative_to(folder).as_posix() for p in folder.rglob("*.*")) == [
+        "README.md",
+        "lab/envs/custom/approval.py",
+        "lab/envs/custom/db.py",
+        "lab/envs/custom/refunds.py",
+        "lab/envs/custom/tools.py",
+        "lab/harness/spec.py",
+        "lab/harness/workflow.py",
+        "policy.md",
+    ]
 
 
 def test_the_starting_harness_is_valid(candidate):

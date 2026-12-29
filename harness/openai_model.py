@@ -1,4 +1,4 @@
-"""Pinned direct OpenAI chat model for the Part 5 improvement loop.
+"""Pinned direct OpenAI chat model for the improvement loop (``loop/``).
 
 A workflow spec names it with ``model: {provider: import, id: openai, ref:
 "harness.openai_model:chat"}``. Which model is called and at what endpoint comes from

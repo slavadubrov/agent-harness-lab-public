@@ -86,7 +86,7 @@ dev = [
     { name = "ruff", specifier = ">=0.16.9" },
     { name = "skylos" },
 ]
-loop = [{ name = "harness-loop", git = "https://github.com/slavadubrov/harness-loop-public?rev=b02a212d29f01f053ec00a716f8985c8a343b45b" }]
+loop = [{ name = "harness-loop", git = "https://github.com/slavadubrov/heldfixed-loop?rev=b02a212d29f01f053ec00a716f8985c8a343b45b" }]
 
 [[package]]
 name = "aiohappyeyeballs"
@@ -1029,7 +1029,7 @@ source = { git = "https://github.com/slavadubrov/harness-evals?rev=9fa22b61bcff4
 [[package]]
 name = "harness-loop"
 version = "0.4.1"
-source = { git = "https://github.com/slavadubrov/harness-loop-public?rev=b02a212d29f01f053ec00a716f8985c8a343b45b#b02a212d29f01f053ec00a716f8985c8a343b45b" }
+source = { git = "https://github.com/slavadubrov/heldfixed-loop?rev=b02a212d29f01f053ec00a716f8985c8a343b45b#b02a212d29f01f053ec00a716f8985c8a343b45b" }
 dependencies = [
     { name = "harness-evals" },
 ]

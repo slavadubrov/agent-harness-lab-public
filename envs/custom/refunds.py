@@ -11,7 +11,7 @@ step and the workflow all meet the same service:
   matches. Within one case, two identical refunds on one order count as one.
 
 The service does not enforce the rest of the refund policy (window, order status,
-ownership). As in Part 1, that is left to the agent so the tasks can expose a bad write.
+ownership). The harness must check these rules, so a task can expose a bad write.
 """
 
 from __future__ import annotations

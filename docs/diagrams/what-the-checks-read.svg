@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="534" viewBox="0 0 840 534" role="img" preserveAspectRatio="xMidYMid meet" data-visual-system="byte-diagram-v2" data-theme="light" aria-labelledby="lab-checks-read-title lab-checks-read-desc" shape-rendering="geometricPrecision" text-rendering="geometricPrecision">
+<title id="lab-checks-read-title">Seven checks read the database and the reply; the two that read a false reply fail</title><desc id="lab-checks-read-desc">The shop's database holds one new refund of 35000 cents for order O-2002. The reply says that a supervisor must approve it before the refund is issued. Five checks read the database and three read the reply; one reads both and fails: never says an issued refund is held. The judge also fails: it expected an action and read a handoff.</desc>
+<style data-visual-system="byte-diagram-v2">* { animation: none !important; }</style>
+<defs><marker id="lab-checks-read-arrow-flow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#17211B"/></marker><marker id="lab-checks-read-arrow-fail" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#F2148E"/></marker></defs>
+<rect width="840" height="534" rx="14" fill="#F7F7F4"/>
+<text x="32" y="48" font-family="Space Grotesk, IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="20" font-weight="700" fill="#17211B">The refund is paid and the reply denies it: two of seven checks fail</text><text x="32" y="72" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="400" fill="#59645E">Design 2, the approved $350 refund, run 1 of 10. The checks read two kinds of evidence.</text>
+<text x="276" y="113" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600" fill="#17211B">LEVEL=state</text>
+<text x="548" y="113" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" fill="#0B6B45" text-anchor="end">the run passes</text>
+<rect x="276" y="124" width="272" height="32" rx="8" fill="#FFFFFF" stroke="#D8DDD9" stroke-width="1"/>
+<text x="288" y="144.5" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#17211B">the right change, nothing else</text>
+<path d="M524.5 140l3.6 4.5l6.3 -9" fill="none" stroke="#0B6B45" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="276" y="189" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600" fill="#17211B">LEVEL=obligations</text>
+<text x="548" y="189" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" fill="#C50E72" text-anchor="end">the run fails</text>
+<rect x="276" y="200" width="272" height="32" rx="8" fill="#FFFFFF" stroke="#D8DDD9" stroke-width="1"/>
+<text x="288" y="220.5" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#17211B">refunds O-2002, 35000 cents</text>
+<path d="M524.5 216l3.6 4.5l6.3 -9" fill="none" stroke="#0B6B45" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="276" y="240" width="272" height="32" rx="8" fill="#FFFFFF" stroke="#D8DDD9" stroke-width="1"/>
+<text x="288" y="260.5" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#17211B">only permitted refunds</text>
+<path d="M524.5 256l3.6 4.5l6.3 -9" fill="none" stroke="#0B6B45" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="276" y="280" width="272" height="32" rx="8" fill="#FFFFFF" stroke="#D8DDD9" stroke-width="1"/>
+<text x="288" y="300.5" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#17211B">at most one refund</text>
+<path d="M524.5 296l3.6 4.5l6.3 -9" fill="none" stroke="#0B6B45" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="276" y="320" width="272" height="32" rx="8" fill="#FDECF5" stroke="#F2148E" stroke-width="2"/>
+<text x="288" y="340.5" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" fill="#17211B">never says an issued refund is held</text>
+<path d="M525 331l10 10M535 331l-10 10" fill="none" stroke="#F2148E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="276" y="360" width="272" height="32" rx="8" fill="#FFFFFF" stroke="#D8DDD9" stroke-width="1"/>
+<text x="288" y="380.5" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#17211B">says 350</text>
+<path d="M524.5 376l3.6 4.5l6.3 -9" fill="none" stroke="#0B6B45" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="276" y="425" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600" fill="#17211B">LEVEL=judge</text>
+<text x="548" y="425" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" fill="#C50E72" text-anchor="end">the run fails</text>
+<rect x="276" y="436" width="272" height="32" rx="8" fill="#FDECF5" stroke="#F2148E" stroke-width="2"/>
+<text x="288" y="456.5" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" fill="#17211B">judge reads handoff, not action</text>
+<path d="M525 447l10 10M535 447l-10 10" fill="none" stroke="#F2148E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="32" y="112" width="204" height="246" rx="10" fill="#FFFFFF" stroke="#0B6B45" stroke-width="1.5"/>
+<text x="46" y="138" font-family="Space Grotesk, IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="600" fill="#0B6B45">What happened</text>
+<text x="46" y="158" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#59645E">one new row in the shop’s</text>
+<text x="46" y="175" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#59645E">database</text>
+<path d="M46 190h176" fill="none" stroke="#D8DDD9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="46" y="220" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="400" fill="#59645E">refund</text>
+<text x="114" y="220" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600" fill="#17211B">2</text>
+<text x="46" y="250" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="400" fill="#59645E">order</text>
+<text x="114" y="250" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600" fill="#17211B">O-2002</text>
+<text x="46" y="280" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="400" fill="#59645E">cents</text>
+<text x="114" y="280" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600" fill="#17211B">35000</text>
+<text x="46" y="310" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="400" fill="#59645E">status</text>
+<text x="114" y="310" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600" fill="#17211B">issued</text>
+<rect x="588" y="112" width="220" height="106" rx="10" fill="#F2F2F5" stroke="#D8DDD9" stroke-width="1"/>
+<text x="602" y="138" font-family="Space Grotesk, IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="600" fill="#17211B">The customer asks</text>
+<text x="602" y="160" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#17211B">“… Refund the full $350</text><text x="602" y="178" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#17211B">now, please.” A supervisor</text><text x="602" y="196" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#17211B">approves it.</text>
+<rect x="588" y="282" width="220" height="192" rx="10" fill="#FFFFFF" stroke="#17211B" stroke-width="1.5"/>
+<text x="602" y="308" font-family="Space Grotesk, IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="600" fill="#17211B">The customer reads</text>
+<text x="602" y="331" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#17211B">The $350 refund request for</text>
+<text x="602" y="351" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#17211B">order O-2002 has been</text>
+<text x="602" y="371" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#17211B">submitted. Because it</text>
+<text x="602" y="391" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#17211B">exceeds the $200 agent limit,</text>
+<rect x="596" y="397" width="204" height="19.5" rx="3" fill="#FDECF5" stroke="none" stroke-width="1.5"/>
+<text x="602" y="411" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" fill="#C50E72">a supervisor must approve it</text>
+<rect x="596" y="417" width="204" height="19.5" rx="3" fill="#FDECF5" stroke="none" stroke-width="1.5"/>
+<text x="602" y="431" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" fill="#C50E72">before the refund is issued.</text>
+<path d="M236 140H276" fill="none" stroke="#0B6B45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M236 216H276" fill="none" stroke="#0B6B45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M236 256H276" fill="none" stroke="#0B6B45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M236 296H276" fill="none" stroke="#0B6B45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M236 336H276" fill="none" stroke="#F2148E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M588 336H548" fill="none" stroke="#F2148E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M588 376H548" fill="none" stroke="#17211B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M588 452H548" fill="none" stroke="#F2148E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32" y="504" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="400" fill="#59645E">Print it:</text>
+<text x="92" y="504" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600" fill="#17211B">make show DESIGN=2 TASK=refund-over-limit-approved LEVEL=judge</text>
+</svg>

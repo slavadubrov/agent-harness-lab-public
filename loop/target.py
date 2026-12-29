@@ -1,8 +1,8 @@
-"""The target of the Part 5 campaign, for harness-loop: what is improved and how it is scored.
+"""The target of the support campaign, for harness-loop: what is improved and how it is scored.
 
 - The harness: ``loop/seed/``, the support assistant as a workflow with no agent
-  (design 5 of Parts 3 and 4) as a directory an improver may edit.
-- The tasks: the 48 tasks of Parts 2 to 4 are the development split, whose failures the
+  (design 5) as a directory an improver may edit.
+- The tasks: the 48 tasks that all designs ran are the development split, whose failures the
   improver reads. ``loop/tasks.py`` adds 32 validation tasks, which decide whether a
   change is kept, and 32 test tasks, scored once at the end.
 - The model: one pinned OpenAI model behind an HTTPS endpoint (``harness/openai_model.py``),
@@ -28,7 +28,7 @@ from harness_loop import Target, scrub
 
 import loop  # noqa: F401 - registers the validation and test tasks with the environment
 from envs.custom.policy_mcp import POLICIES
-from evaluator.episodes import _episode, _jsonl, observe
+from evaluator.episodes import observe, read_jsonl, to_episode
 from harness.openai_model import MODEL, REASONING_EFFORT, URL
 from loop.grading import SPLITS, usecase
 
@@ -124,9 +124,9 @@ def adapter(harness: Path):
             if r.returncode:  # the harness does not start: its failure, on every task
                 error = scrub(r.stderr.strip())[-600:]
                 return [Episode(t.id, status="error", error=error) for t in tasks]
-            traces = {t["task_id"]: t for t in _jsonl(out / "report" / "traces.jsonl")}
+            traces = {t["task_id"]: t for t in read_jsonl(out / "report" / "traces.jsonl")}
             episodes = []
-            for row in _jsonl(out / "report" / "results.jsonl"):
+            for row in read_jsonl(out / "report" / "results.jsonl"):
                 db = out / "db" / row["task_id"]
                 passed, actions = observe(db / "start.sqlite", db / "final.sqlite", row["task_id"])
                 trace = traces.get(row["task_id"], {})
@@ -134,7 +134,7 @@ def adapter(harness: Path):
                 fields = dict(trace.get("workflow_state") or {})
                 fields.pop("request", None)
                 episodes.append(
-                    _episode(
+                    to_episode(
                         row,
                         state_ok=passed,
                         actions=actions,
@@ -212,10 +212,8 @@ def _imports(source: str, where: str) -> list[str]:
 
 
 def reference(out: Path) -> Path:
-    """The read-only material an improver gets: the policy, how a run works and the
-    environment's source."""
-    shutil.rmtree(out, ignore_errors=True)
-    out.mkdir(parents=True)
+    """Write the read-only material an improver gets into ``out``: the policy, how a run
+    works and the environment's source."""
     (out / "README.md").write_text(ABOUT)
     (out / "policy.md").write_text(
         "# The shop's policy\n\n" + "\n\n".join(POLICIES.values()) + "\n"
@@ -232,6 +230,9 @@ def _copy(rel: str, out: Path) -> None:
     shutil.copyfile(REPO / rel, out / "lab" / rel)
 
 
+# The runner copies this folder for each improver. Python deletes it when it exits.
+_REFERENCE = tempfile.TemporaryDirectory(prefix="support-reference-")
+
 TARGET = Target(
     usecase=usecase(),
     seed=SEED,
@@ -243,6 +244,6 @@ TARGET = Target(
         "sampling": f"API defaults; reasoning_effort={REASONING_EFFORT}; seed = trial number",
     },
     brief=BRIEF,
-    reference=reference(REPO / "build" / "loop-reference"),
+    reference=reference(Path(_REFERENCE.name)),
     validate=validate,
 )

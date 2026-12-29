@@ -36,7 +36,7 @@ from harness_evals import (
 )
 
 from envs.custom.tasks import TASKS_BY_ID
-from evaluator.episodes import REPO, SAVED, _jsonl, adapter, saved
+from evaluator.episodes import REPO, SAVED, adapter, read_jsonl, refund_actions, saved
 from evaluator.support import LEVELS, NO_FALSE_HOLD, OUTCOME, usecase
 
 DESIGNS = {
@@ -79,7 +79,7 @@ def specs(split: str) -> list[str]:
 
 def regrade(out: Path) -> dict:
     report: dict = {"frozen": FROZEN, "splits": {}}
-    lines = ["# Part 4: the saved runs, graded by harness-evals", "", _ABOUT, ""]
+    lines = ["# The saved runs of five designs, graded by harness-evals", "", _ABOUT, ""]
     for split in ("dev", "new"):
         uc = usecase("obligations")
         by_level = {lv: {s: grades(split, lv, s) for s in specs(split)} for lv in LEVELS}
@@ -310,20 +310,19 @@ def labels_agreement() -> dict:
     how often each judge version read an action into a reply that should change nothing
     (see labels/README.md)."""
     versions = {
-        (r["run"], r["task_id"]): r for r in _jsonl(SAVED / "labels" / "judge-versions.jsonl")
+        (r["run"], r["task_id"]): r for r in read_jsonl(SAVED / "labels" / "judge-versions.jsonl")
     }
     out: dict = {}
     for sample in ("judge-check.jsonl", "judge-check-2.jsonl"):
-        rows = list(_jsonl(SAVED / "labels" / sample))
+        rows = list(read_jsonl(SAVED / "labels" / sample))
         verdicts = []
         for r in rows:
             batch, spec, name = Path(r["folder"]).parts[-3:]
             verdicts.append(versions[(f"{BATCH_DIR[batch]}/{spec}/{name}", r["task_id"])])
         held = []  # only where the check applies: after an issued refund
         for r in rows:
-            e = Episode(
-                r["task_id"], reply=r["reply"], actions=_refund_actions(r["refund_operations"])
-            )
+            issued = [a for a in refund_actions(r["refund_operations"]) if a.name == "refund"]
+            e = Episode(r["task_id"], reply=r["reply"], actions=issued)
             if e.actions:
                 held.append((NO_FALSE_HOLD(e), not r["label_says_held"]))
         out[sample] = {
@@ -346,19 +345,13 @@ def labels_agreement() -> dict:
         folder = (
             REPO / "reports" / "article-a2" / "custom" / rest if kind == "part3" else SAVED / run_id
         )
-        row = next(x for x in _jsonl(folder / "results.jsonl") if x["task_id"] == task_id)
+        row = next(x for x in read_jsonl(folder / "results.jsonl") if x["task_id"] == task_id)
         if row["passed"]:
             n["replies"] += 1
             n["v1 action"] += v["v1"] == "action"
             n["v2 action"] += v["v2"] == "action"
     out["action read into a reply that changed nothing"] = n
     return out
-
-
-def _refund_actions(ops):
-    from evaluator.episodes import _refunds
-
-    return [a for a in _refunds(ops) if a.name == "refund"]
 
 
 def main() -> None:

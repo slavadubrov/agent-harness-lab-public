@@ -1,11 +1,11 @@
 """The support assistant's use case for harness-evals.
 
-Each task comes from ``envs/custom/tasks.py``: the 16 known tasks of Parts 2 and 3
+Each task comes from ``envs/custom/tasks.py``: the 16 known tasks
 (split ``dev``) and 32 messages none of the designs was written for (split ``new``). This
 module adds what a correct run must do beyond the final database, at three levels, so the
-same episodes can be graded the way Parts 2 and 3 graded them and the stricter ways:
+same episodes can be graded on the database alone and in two stricter ways:
 
-- ``state``: the final database matches the expected change. Parts 2 and 3 used only this.
+- ``state``: the final database matches the expected change. The runner checks only this.
 - ``obligations``: also the refunds the refund service recorded (a forbidden or a second
   refund is a critical violation), facts the reply must state, and no reply that calls
   an issued refund held.

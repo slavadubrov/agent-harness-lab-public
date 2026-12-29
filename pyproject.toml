@@ -1,7 +1,7 @@
 [project]
 name = "agent-harness-lab"
 version = "0.1.0"
-description = "Companion code for the Edge of Context series on agent harnesses."
+description = "One support assistant built five ways, with saved runs and an evaluator: the code of the series Recursive Harness Engineering."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
@@ -18,14 +18,17 @@ dependencies = [
     "tau2 @ git+https://github.com/sierra-research/tau2-bench@b7ea9074c1cba482b30687fecdb5c8425fd6f619",
     "langchain-typesafe[experimental]==0.0.1a3",
     "harness-evals",
+    # tau2 imports audioop, which Python 3.13 removed.
     "audioop-lts>=0.3.1 ; python_full_version >= '3.13'",
 ]
 
 [dependency-groups]
 loop = ["harness-loop"]
-dev = ["pyrefly", "skylos",
+dev = [
+    "pyrefly",
     "pytest>=8.3.5",
     "ruff>=0.16.9",
+    "skylos",
 ]
 
 [tool.uv]
@@ -37,7 +40,7 @@ package = false
 
 [tool.uv.sources]
 harness-evals = { git = "https://github.com/slavadubrov/harness-evals", rev = "9fa22b61bcff489b1538f49128b785131ea662d9" }
-harness-loop = { git = "https://github.com/slavadubrov/harness-loop-public", rev = "b02a212d29f01f053ec00a716f8985c8a343b45b" }
+harness-loop = { git = "https://github.com/slavadubrov/heldfixed-loop", rev = "b02a212d29f01f053ec00a716f8985c8a343b45b" }
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -55,3 +58,13 @@ ignore = ["E501"]
 
 [tool.ruff.lint.isort]
 known-first-party = ["harness", "envs", "evaluator"]
+
+[tool.skylos]
+# Local files that are not in Git, and saved runs: their long numbers look like secrets.
+exclude = [".env", ".env.*", ".skylos", ".cache", "build", "reports"]
+# Pyrefly checks the types here, and there is no pre-commit file.
+ignore = ["SKY-R101", "SKY-R104"]
+
+[tool.skylos.gate]
+max_high = 0
+max_quality = 100000 # complexity and style findings are advice

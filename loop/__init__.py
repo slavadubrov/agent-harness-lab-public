@@ -1,7 +1,7 @@
-"""Part 5: an improvement loop on the support assistant with no agent.
+"""An improvement loop on design 5, the support assistant with no agent.
 
 Importing this package registers the loop's validation and test tasks with the
-environment, as the suite ``loop``, next to the 48 tasks of Parts 2 to 4.
+environment, as the suite ``loop``, next to the 48 tasks that all designs ran.
 """
 
 from envs.custom import tasks as _env
